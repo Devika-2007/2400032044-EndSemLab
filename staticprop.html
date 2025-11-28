@@ -1,0 +1,48 @@
+// pages/index.js
+export default function DepartmentPage({ dept }) {
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h1 style={{ textAlign: "center" }}>{dept.name} Department</h1>
+
+      <h2>About Department</h2>
+      <p>{dept.description}</p>
+
+      <h2>Faculty Members</h2>
+      <ul>
+        {dept.faculty.map((f, i) => (
+          <li key={i}>{f}</li>
+        ))}
+      </ul>
+
+      <h2>MESA Activities</h2>
+      <p>{dept.mesa}</p>
+
+      <h2>Contact Information</h2>
+      <p>Email: {dept.contact.email}</p>
+      <p>Phone: {dept.contact.phone}</p>
+    </div>
+  );
+}
+
+export async function getStaticProps() {
+  const dept = {
+    name: "Computer Science and Engineering",
+    description:
+      "The CSE department at KLU provides quality education and focuses on modern technologies and research.",
+    faculty: [
+      "Dr. Ramesh Kumar – HOD",
+      "Prof. Anitha Devi – Associate Professor",
+      "Dr. Prakash Rao – Assistant Professor"
+    ],
+    mesa:
+      "MESA conducts coding events, technical workshops, seminars, and project expos for student improvement.",
+    contact: {
+      email: "cse@klu.ac.in",
+      phone: "+91 9876543210"
+    }
+  };
+
+  return {
+    props: { dept }
+  };
+}
